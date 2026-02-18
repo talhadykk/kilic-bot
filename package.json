@@ -1,0 +1,19 @@
+{
+  "name": "kilic-bot-v2",
+  "version": "1.0.0",
+  "description": "Kılıç Ailesi Discord Bot",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "author": "Talha",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.3.1",
+    "mongodb": "^7.1.0",
+    "mongoose": "^9.2.1",
+    "node-cron": "^4.2.1"
+  }
+}
