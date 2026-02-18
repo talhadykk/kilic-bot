@@ -1,18 +1,21 @@
 require("dotenv").config();
-const { 
-  Client, 
-  GatewayIntentBits, 
-  REST, 
-  Routes, 
-  SlashCommandBuilder 
+
+const {
+  Client,
+  GatewayIntentBits,
+  REST,
+  Routes,
+  SlashCommandBuilder
 } = require("discord.js");
+
 const { MongoClient } = require("mongodb");
 
+// ================= CLIENT =================
 const client = new Client({
   intents: [GatewayIntentBits.Guilds]
 });
 
-// ===== SLASH KOMUT =====
+// ================= SLASH KOMUTLARI =================
 const commands = [
   new SlashCommandBuilder()
     .setName("ping")
@@ -20,16 +23,16 @@ const commands = [
     .toJSON()
 ];
 
-// ===== BAŞLAT =====
+// ================= START FONKSİYONU =================
 async function start() {
   try {
 
-    // Mongo
+    // ===== MongoDB =====
     const mongo = new MongoClient(process.env.MONGO_URI);
     await mongo.connect();
     console.log("✅ MongoDB bağlandı");
 
-    // Slash Register
+    // ===== Slash Register =====
     const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_TOKEN);
 
     await rest.put(
@@ -42,7 +45,7 @@ async function start() {
 
     console.log("🚀 Slash komutları yüklendi!");
 
-    // Discord Login
+    // ===== Discord Login =====
     await client.login(process.env.DISCORD_TOKEN);
     console.log("✅ Discord bot giriş yaptı");
 
@@ -51,17 +54,22 @@ async function start() {
   }
 }
 
+// ================= READY EVENT =================
 client.on("clientReady", () => {
   console.log(`🤖 Bot hazır: ${client.user.tag}`);
 });
 
-// Komut çalıştırma
+// ================= KOMUT ÇALIŞTIRMA =================
 client.on("interactionCreate", async interaction => {
   if (!interaction.isChatInputCommand()) return;
 
   if (interaction.commandName === "ping") {
-    await interaction.reply(`🏓 Pong! ${client.ws.ping}ms`);
+    await interaction.reply({
+      content: `🏓 Pong! ${client.ws.ping}ms`,
+      ephemeral: false
+    });
   }
 });
 
+// ================= BAŞLAT =================
 start();
